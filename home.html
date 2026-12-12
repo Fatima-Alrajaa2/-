@@ -6,6 +6,103 @@
   <title>GLOWTHE</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+  <style>
+    .mystery-box-card-wrapper {
+      max-width: 680px;
+      margin: 20px auto;
+      padding: 28px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(140, 59, 75, 0.1);
+      text-align: center;
+      color: #4f4749;
+    }
+    .mystery-hero-img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 2px solid #f3c6cf;
+      box-shadow: 0 6px 16px rgba(140, 59, 75, 0.14);
+      display: block;
+      margin: 0 auto 14px;
+      transition: transform 0.3s ease;
+    }
+    .mystery-hero-img:hover {
+      transform: scale(1.04);
+    }
+    .mystery-grid-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .mystery-choice-btn {
+      background: #fff9fa;
+      border: 2px solid #f3c6cf;
+      border-radius: 16px;
+      padding: 16px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #8c3b4b;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mystery-choice-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: #8c3b4b;
+      box-shadow: 0 6px 16px rgba(140, 59, 75, 0.14);
+    }
+    .mystery-choice-btn img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+    .mystery-choice-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+    .mystery-choice-sub {
+      font-size: 0.82rem;
+      color: #6b525c;
+      margin-top: 4px;
+    }
+    .mystery-result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #fff4f6;
+      border: 1.5px dashed #8c3b4b;
+      color: #4f4749;
+    }
+    .mystery-result-box img {
+      max-width: 170px;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .mystery-reset-btn {
+      display: none;
+      margin: 16px auto 0;
+      background: #8c3b4b;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mystery-reset-btn:hover {
+      background: #732d3b;
+    }
+  </style>
 </head>
 <body class="home-page">
 
@@ -282,7 +379,35 @@
   <!-- صفحة صندوق المفاجآت -->
   <section id="page-mystery-box" class="white-feature-page">
     <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
-    <!-- هنا حط كودك -->
+
+    <div class="mystery-box-card-wrapper">
+      <img class="mystery-hero-img" src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق مفاجآت GLOWTHE">
+      <h2>صندوق مفاجآت GLOWTHE</h2>
+      <p>اختاري أحد الصناديق السرية الثلاثة واكتشفي هديتكِ أو كود الخصم الخاص بكِ!</p>
+
+      <div class="mystery-grid-boxes" id="mysteryBoxesGrid">
+        <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(0, this)">
+          <img src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق التوهج الوردي">
+          <div class="mystery-choice-title">صندوق التوهج الوردي</div>
+          <div class="mystery-choice-sub">اضغطي للفتح ✨</div>
+        </button>
+
+        <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(1, this)">
+          <img src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق العناية الذهبي">
+          <div class="mystery-choice-title">صندوق العناية الذهبي</div>
+          <div class="mystery-choice-sub">اضغطي للفتح ✨</div>
+        </button>
+
+        <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(2, this)">
+          <img src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق المفاجأة الملكي">
+          <div class="mystery-choice-title">صندوق المفاجأة الملكي</div>
+          <div class="mystery-choice-sub">اضغطي للفتح ✨</div>
+        </button>
+      </div>
+
+      <div class="mystery-result-box" id="mysteryResultBox"></div>
+      <button type="button" class="mystery-reset-btn" id="resetMysteryBtn" onclick="resetMysteryBox()">اختاري صندوقاً آخر ↻</button>
+    </div>
   </section>
 
   <!-- صفحة إعادة التدوير -->
@@ -586,6 +711,8 @@
         renderVariantOptions(false);
         toggleFormulaSection();
         updatePreview();
+      } else if (pageKey === 'mystery-box') {
+        resetMysteryBox();
       } else if (pageKey === 'recycle') {
         renderRecycleProducts();
         showRecycleQuestion();
@@ -609,6 +736,97 @@
       document.getElementById('homeContainer').style.display = 'flex';
       document.getElementById('menuToggle').style.display = 'flex';
       window.scrollTo(0, 0);
+    }
+
+    /* قسم صندوق المفاجآت */
+    const MYSTERY_IMG = "https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg";
+    let mysteryOpened = false;
+
+    function openMysteryBox(boxIndex, btnEl) {
+      if (mysteryOpened) return;
+      mysteryOpened = true;
+
+      const surprises = [
+        {
+          title: "🎉 مبروك! حصلتِ على عينة مجانية من سيروم الترطيب!",
+          desc: "تُضاف تلقائياً كهدية مع طلبكِ القادم من GLOWTHE.",
+          discount: 0
+        },
+        {
+          title: "💄 رائع! ربحتِ مرطب شفاه GLOWTHE بالحجم الكامل!",
+          desc: "استخدمي الكود التالي عند إتمام الطلب للحصول عليه بخصم خاص.",
+          discount: 15
+        },
+        {
+          title: "✨ مفاجأة ملكية! خصم 20% على كامل سلتكِ!",
+          desc: "انسخي كود الخصم بالأسفل واستخدميه في صفحة الدفع.",
+          discount: 20
+        }
+      ];
+
+      const chosen = surprises[Math.floor(Math.random() * surprises.length)];
+
+      document.querySelectorAll('.mystery-choice-btn').forEach(btn => {
+        btn.disabled = true;
+        btn.style.opacity = btn === btnEl ? '1' : '0.5';
+        btn.style.cursor = 'default';
+      });
+
+      if (btnEl) {
+        btnEl.style.borderColor = '#8c3b4b';
+        btnEl.style.transform = 'scale(1.03)';
+      }
+
+      let codeHtml = '';
+      if (chosen.discount > 0) {
+        const promo = generateUniquePromoCode(chosen.discount);
+        codeHtml = `
+          <div style="margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1.5px dashed #8c3b4b; padding: 6px 14px; border-radius: 12px; font-size: 0.92rem; color: #8c3b4b;">
+            <span>الكود: <strong>${promo}</strong></span>
+            <button type="button" onclick="copyWheelCode('${promo}', this)" style="border: none; background: #8c3b4b; color: #fff; padding: 3px 10px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.78rem; font-weight: 700;">نسخ</button>
+          </div>
+        `;
+      }
+
+      const resultBox = document.getElementById('mysteryResultBox');
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <img src="${MYSTERY_IMG}" alt="مفاجأة GLOWTHE">
+        <div style="font-weight: 800; font-size: 1.05rem; color: #8c3b4b; margin-bottom: 6px;">${chosen.title}</div>
+        <div style="font-size: 0.9rem;">${chosen.desc}</div>
+        ${codeHtml}
+      `;
+
+      document.getElementById('resetMysteryBtn').style.display = 'inline-block';
+
+      const sound = document.getElementById('confettiSound');
+      if (sound) {
+        sound.currentTime = 0;
+        sound.play().catch(function() {});
+      }
+
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 110,
+          spread: 75,
+          origin: { y: 0.6 }
+        });
+      }
+    }
+
+    function resetMysteryBox() {
+      mysteryOpened = false;
+      document.getElementById('mysteryResultBox').style.display = 'none';
+      document.getElementById('mysteryResultBox').innerHTML = '';
+      document.getElementById('resetMysteryBtn').style.display = 'none';
+
+      document.querySelectorAll('.mystery-choice-btn').forEach(btn => {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.cursor = 'pointer';
+        btn.style.borderColor = '#f3c6cf';
+        btn.style.transform = 'none';
+      });
     }
 
     function toggleFormulaSection() {
