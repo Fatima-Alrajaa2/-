@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سلة المشتريات - GLOWTHE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cart-page">
+
+  <!-- زر القائمة -->
+  <button type="button" class="menu-toggle"
+    id="menuToggle" aria-label="فتح القائمة"
+    onclick="toggleMenu()">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </button>
+
+  <!-- القائمة المنسدلة -->
+  <nav class="nav-dropdown" id="navDropdown">
+
+    <a href="home.html">الرئيسية</a>
+
+    <a href="about.html">من نحن</a>
+
+    <a href="products.html">المنتجات</a>
+
+    <a href="cart.html" class="active">
+      <span>السلة</span>
+      <span id="nav-cart-count">0</span>
+    </a>
+
+    <a href="contact.html">تواصل معنا</a>
+
+    <a href="login.html" id="authNavLink"
+      onclick="logoutCartUser()">تسجيل الخروج</a>
+
+  </nav>
+
+  <!-- اللوقو -->
+  <header class="top-header">
+    <a href="home.html" class="brand-center">
+
+      <img src="logo.png" alt="Glowthe"
+        onerror="this.style.display='none'">
+
+    </a>
+  </header>
+
+  <h1 class="page-title">سلة المشتريات</h1>
+  <p class="subtitle">راجعي منتجاتكِ المخصصة والجاهزة وعدّلي الكميات قبل إتمام الطلب</p>
+
+  <main class="cart-layout">
+    <section class="glass-panel">
+      <div class="items-header">
+        <h2>المنتجات المختارة (<span id="items-count-label">0</span>)</h2>
+        <button type="button" class="clear-btn" id="clearCartBtn" onclick="clearCart()">تفريغ السلة</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+    </section>
+
+    <aside class="glass-panel summary-panel">
+      <h2>ملخص الطلب</h2>
+
+      <div class="promo-box">
+        <div class="promo-row">
+          <input type="text" id="promoInput" class="promo-input" placeholder="أدخلي كود الخصم هنا">
+          <button type="button" class="promo-btn" onclick="applyPromoCode()">تطبيق</button>
+        </div>
+        <div id="promoStatus" class="promo-status"></div>
+      </div>
+
+      <div class="summary-row">
+        <span>المجموع الفرعي</span>
+        <span><span id="subtotalAmount">0</span> ر.س</span>
+      </div>
+
+      <div class="summary-row" id="discountRow" style="display: none; color: #8c3b4b;">
+        <span id="discountLabel">الخصم</span>
+        <span>- <span id="discountAmount">0</span> ر.س</span>
+      </div>
+
+      <div class="summary-row">
+        <span>التوصيل</span>
+        <span id="shippingAmount">0 ر.س</span>
+      </div>
+
+      <div class="summary-total">
+        <span>الإجمالي النهائي</span>
+        <span><span id="totalAmount">0</span> ر.س</span>
+      </div>
+
+      <button type="button" class="primary-btn" id="checkoutBtn" onclick="goToCheckout()">
+        إتمام الطلب ←
+      </button>
+      <div class="order-msg" id="orderMsg">تم تسجيل طلبكِ بنجاح! شكراً لتسوقكِ مع GLOWTHE ✨</div>
+    </aside>
+  </main>
+
+  <script>
+    const STANDARD_SHIPPING = 20;
+    let activeDiscountPercent = 0;
+    let activePromoCode = "";
+
+    function logoutCartUser() {
+      localStorage.setItem('glowtheLoggedIn', 'false');
+      localStorage.removeItem('glowtheCurrentUser');
+    }
+
+    function getSavedWheelCodes() {
+      return JSON.parse(localStorage.getItem('glowtheWheelCodes')) || {};
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promoInput');
+      const status = document.getElementById('promoStatus');
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        activePromoCode = "";
+        activeDiscountPercent = 0;
+        status.style.color = "#6e525a";
+        status.textContent = "اكتبي الكود أولاً.";
+        renderCart();
+        return;
+      }
+
+      const wheelCodes = getSavedWheelCodes();
+
+      if (wheelCodes[code] !== undefined) {
+        activePromoCode = code;
+        activeDiscountPercent = Number(wheelCodes[code]);
+        status.style.color = "#8c3b4b";
+        status.textContent = "تم تفعيل الخصم (" + activeDiscountPercent + "%)";
+      } else {
+        activePromoCode = "";
+        activeDiscountPercent = 0;
+        status.style.color = "#9e2a4b";
+        status.textContent = "الكود غلط";
+      }
+
+      renderCart();
+    }
+
+    function toggleMenu() {
+      const toggle = document.getElementById('menuToggle');
+      const dropdown = document.getElementById('navDropdown');
+      if (toggle && dropdown) {
+        toggle.classList.toggle('open');
+        dropdown.classList.toggle('open');
+      }
+    }
+
+    document.addEventListener('click', function (event) {
+      const toggle = document.getElementById('menuToggle');
+      const dropdown = document.getElementById('navDropdown');
+      if (
+        toggle &&
+        dropdown &&
+        !toggle.contains(event.target) &&
+        !dropdown.contains(event.target)
+      ) {
+        toggle.classList.remove('open');
+        dropdown.classList.remove('open');
+      }
+    });
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem('glowtheCart')) || [];
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('glowtheCart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function changeQty(index, delta) {
+      const cart = getCart();
+      if (!cart[index]) return;
+      const newQty = (cart[index].qty || 1) + delta;
+      if (newQty <= 0) {
+        cart.splice(index, 1);
+      } else {
+        cart[index].qty = newQty;
+      }
+      saveCart(cart);
+    }
+
+    function removeItem(index) {
+      const cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+    }
+
+    function clearCart() {
+      localStorage.removeItem('glowtheCart');
+      renderCart();
+    }
+
+    function calculateTotals(cart) {
+      const subtotal = cart.reduce((sum, item) => {
+        const price = Number(item.price) || 0;
+        const qty = Number(item.qty) || 1;
+        return sum + (price * qty);
+      }, 0);
+
+      const discount = activeDiscountPercent > 0
+        ? Math.round((subtotal * activeDiscountPercent) / 100)
+        : 0;
+
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const shipping = cart.length > 0 ? STANDARD_SHIPPING : 0;
+      const finalTotal = afterDiscount + shipping;
+
+      return {
+        subtotal,
+        discountPercent: activeDiscountPercent,
+        discount,
+        shipping,
+        finalTotal,
+        promoCode: activePromoCode
+      };
+    }
+
+    function goToCheckout() {
+      const cart = getCart();
+      if (cart.length === 0) return;
+
+      const totals = calculateTotals(cart);
+      localStorage.setItem('glowtheCheckoutSummary', JSON.stringify(totals));
+      window.location.href = 'checkout.html';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cartItemsContainer');
+      const clearBtn = document.getElementById('clearCartBtn');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      document.getElementById('nav-cart-count').textContent = totalQty;
+      document.getElementById('items-count-label').textContent = totalQty;
+
+      if (cart.length === 0) {
+        clearBtn.style.display = 'none';
+        checkoutBtn.disabled = true;
+
+        container.innerHTML = `
+          <div class="empty-cart">
+            <div class="empty-icon">🛍️</div>
+            <h3>سلتكِ فارغة حاليًا</h3>
+            <p>ابدئي بتصميم منتجكِ المخصص أو استكشفي منتجات GLOWTHE</p>
+            <div class="empty-actions">
+              <a href="products.html" class="primary-btn" style="width:auto; padding:10px 22px;">استكشفي المنتجات ←</a>
+              <a href="about.html" class="secondary-link" style="width:auto; margin-top:0; padding:10px 20px;">تعرفي على GLOWTHE</a>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('discountRow').style.display = 'none';
+        document.getElementById('subtotalAmount').textContent = '0';
+        document.getElementById('shippingAmount').textContent = '0 ر.س';
+        document.getElementById('totalAmount').textContent = '0';
+        return;
+      }
+
+      clearBtn.style.display = 'inline-block';
+      checkoutBtn.disabled = false;
+
+      container.innerHTML = cart.map((item, index) => {
+        const price = Number(item.price) || 0;
+        const qty = Number(item.qty) || 1;
+        const itemTotal = price * qty;
+
+        return `
+          <article class="cart-item">
+            <div class="item-top">
+              <div>
+                <div class="item-name">${escapeHtml(item.name || 'منتج GLOWTHE')}</div>
+                <div class="item-unit-price">سعر القطعة: ${price} ر.س</div>
+              </div>
+              <button type="button" class="remove-btn" onclick="removeItem(${index})">حذف ✕</button>
+            </div>
+            <div class="item-bottom">
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" aria-label="إنقاص الكمية" onclick="changeQty(${index}, -1)">-</button>
+                <span class="qty-value">${qty}</span>
+                <button type="button" class="qty-btn" aria-label="زيادة الكمية" onclick="changeQty(${index}, 1)">+</button>
+              </div>
+              <div class="item-subtotal">${itemTotal} ر.س</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const totals = calculateTotals(cart);
+      const discountRow = document.getElementById('discountRow');
+      const discountLabel = document.getElementById('discountLabel');
+      const discountAmountEl = document.getElementById('discountAmount');
+
+      if (totals.discountPercent > 0) {
+        discountRow.style.display = "flex";
+        discountLabel.textContent = `الخصم (${totals.discountPercent}%)`;
+        discountAmountEl.textContent = totals.discount;
+      } else {
+        discountRow.style.display = "none";
+      }
+
+      document.getElementById('subtotalAmount').textContent = totals.subtotal;
+      document.getElementById('shippingAmount').textContent = `${totals.shipping} ر.س`;
+      document.getElementById('totalAmount').textContent = totals.finalTotal;
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
