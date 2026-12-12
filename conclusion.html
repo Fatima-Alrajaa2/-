@@ -3,127 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glowthe - إتمام الطلب</title>
+  <title>Glowthe - الختام وتواصل معنا</title>
   <style>
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #fd f8f9;
+      background-color: #fdf8f9;
       color: #333;
       margin: 0;
       padding: 20px;
     }
-    .container {
-      max-width: 500px;
-      margin: 40px auto;
+    .wrapper {
+      max-width: 650px;
+      margin: 30px auto;
+    }
+    .card {
       background: #fff;
       padding: 30px;
       border-radius: 15px;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 25px;
+      text-align: center;
     }
     h2 {
-      text-align: center;
       color: #b76e79;
-      margin-bottom: 20px;
+      margin-top: 0;
     }
-    label {
+    .coming-soon {
+      background-color: #fff0f3;
+      border: 1px dashed #b76e79;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .contact-btn {
       display: block;
-      margin-bottom: 6px;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 10px;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 15px;
+      background-color: #fff0f3;
+      color: #881337;
+      border: 1px solid #f3c6cf;
     }
-    input, select {
+    .contact-btn:hover {
+      background-color: #ffe4ea;
+    }
+    .contact-form {
+      text-align: right;
+    }
+    input, textarea {
       width: 100%;
       padding: 12px;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       border: 1px solid #ddd;
       border-radius: 8px;
       box-sizing: border-box;
-      font-size: 14px;
+      font-family: inherit;
     }
     button {
-      width: 100%;
-      padding: 14px;
       background-color: #b76e79;
       color: white;
       border: none;
+      padding: 12px 25px;
       border-radius: 8px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
+      width: 100%;
     }
     button:hover {
       background-color: #a05a65;
     }
-    .receipt {
-      display: none;
-      margin-top: 20px;
-      padding: 20px;
-      background-color: #f0fdf4;
-      border: 1px solid #86efac;
-      border-radius: 10px;
-      text-align: center;
-    }
-    .receipt h3 {
+    .success-msg {
       color: #166534;
-      margin-top: 0;
+      font-weight: bold;
+      margin-top: 10px;
+      display: none;
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <h2>إتمام الطلب - Glowthe</h2>
-    
-    <form id="checkoutForm" onsubmit="confirmOrder(event)">
-      <label for="fullName">الاسم الكامل:</label>
-      <input type="text" id="fullName" placeholder="أدخلي اسمك الكامل" required>
+  <div class="wrapper">
+    <!-- قسم الختام والتشويق -->
+    <div class="card">
+      <h2>شكراً لزيارتكِ عالم Glowthe ✨</h2>
+      <p>نؤمن أن جمالك يبدأ من عنايتكِ الصحية بنفسكِ كل يوم. نتمنى لكِ تجربة مشرقة ومليئة بالثقة!</p>
+      
+      <div class="coming-soon">
+        <strong>قريباً جداً... 🌿</strong>
+        <p style="margin-bottom: 0;">نحضّر لكِ منتجنا الجديد كلياً بتركيبة طبيعية مبتكرة تجمع بين النضارة والحماية. ترقّبي الإطلاق قريباً!</p>
+      </div>
+    </div>
 
-      <label for="city">المدينة:</label>
-      <input type="text" id="city" placeholder="مثال: الخبر، الدمام، الرياض" required>
+    <!-- قسم تواصل معنا -->
+    <div class="card contact-form">
+      <h2 style="text-align: center;">تواصلي معنا 💌</h2>
 
-      <label for="phone">رقم الجوال:</label>
-      <input type="tel" id="phone" placeholder="05xxxxxxxx" required>
+      <div class="contact-links">
+        <a class="contact-btn" href="https://www.instagram.com/glowthe_1/" target="_blank" rel="noopener noreferrer">
+          Instagram: @glowthe_1
+        </a>
+        <a class="contact-btn" href="https://wa.me/966502821370" target="_blank" rel="noopener noreferrer">
+          WhatsApp: +966 50 282 1370
+        </a>
+      </div>
 
-      <label for="payment">طريقة الدفع:</label>
-      <select id="payment" required>
-        <option value="مدى / بطاقة ائتمانية">مدى / بطاقة ائتمانية</option>
-        <option value="Apple Pay">Apple Pay</option>
-        <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
-      </select>
-
-      <button type="submit">تأكيد الطلب</button>
-    </form>
-
-    <!-- رسالة تأكيد الطلب -->
-    <div id="receiptBox" class="receipt">
-      <h3>تم تأكيد طلبك بنجاح! ✨</h3>
-      <p id="receiptDetails"></p>
+      <form onsubmit="sendMessage(event)">
+        <input type="email" id="senderEmail" placeholder="البريد الإلكتروني" required>
+        <textarea id="senderMsg" rows="4" placeholder="اكتبي رسالتكِ أو استفساركِ هنا..." required></textarea>
+        <button type="submit">إرسال الرسالة</button>
+      </form>
+      <p id="contactSuccess" class="success-msg">تم إرسال رسالتكِ بنجاح! سيتم التواصل معكِ قريباً.</p>
     </div>
   </div>
 
   <script>
-    function confirmOrder(event) {
-      event.preventDefault(); // منع تحديث الصفحة عند الإرسال
-
-      // أخذ البيانات من الحقول
-      const name = document.getElementById("fullName").value;
-      const city = document.getElementById("city").value;
-      const payment = document.getElementById("payment").value;
-
-      // توليد رقم فاتورة عشوائي من 5 أرقام
-      const invoiceNumber = Math.floor(10000 + Math.random() * 90000);
-
-      // إخفاء النموذج وإظهار رسالة التأكيد
-      document.getElementById("checkoutForm").style.display = "none";
-      const receiptBox = document.getElementById("receiptBox");
-      receiptBox.style.display = "block";
-
-      document.getElementById("receiptDetails").innerHTML = `
-        شكراً لكِ <strong>${name}</strong>!<br>
-        رقم الفاتورة: <strong>#GLW-${invoiceNumber}</strong><br>
-        سيتم التوصيل إلى: <strong>${city}</strong><br>
-        طريقة الدفع: <strong>${payment}</strong>
-      `;
+    function sendMessage(event) {
+      event.preventDefault();
+      document.getElementById("contactSuccess").style.display = "block";
+      event.target.reset();
     }
   </script>
 
