@@ -381,26 +381,26 @@
     <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
 
     <div class="mystery-box-card-wrapper">
-      <img class="mystery-hero-img" src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق مفاجآت GLOWTHE">
+      <img class="mystery-hero-img" src="https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg" alt="صندوق مفاجآت GLOWTHE">
       <h2>صندوق مفاجآت GLOWTHE</h2>
       <p>اختاري أحد الصناديق السرية الثلاثة واكتشفي هديتكِ أو كود الخصم الخاص بكِ!</p>
 
       <div class="mystery-grid-boxes" id="mysteryBoxesGrid">
         <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(0, this)">
-          <img src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق التوهج الوردي">
-          <div class="mystery-choice-title">صندوق التوهج الوردي</div>
+          <img src="https://i.postimg.cc/DwqYZg5v/PHOTO-2026-09-10-20-05-03.jpg" alt="صندوق الاساس">
+          <div class="mystery-choice-title">صندوق الاساس</div>
           <div class="mystery-choice-sub">اضغطي للفتح ✨</div>
         </button>
 
         <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(1, this)">
-          <img src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق العناية الذهبي">
-          <div class="mystery-choice-title">صندوق العناية الذهبي</div>
+          <img src="https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg" alt="الصندوق الرئيسي">
+          <div class="mystery-choice-title">الصندوق الرئيسي</div>
           <div class="mystery-choice-sub">اضغطي للفتح ✨</div>
         </button>
 
         <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(2, this)">
-          <img src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق المفاجأة الملكي">
-          <div class="mystery-choice-title">صندوق المفاجأة الملكي</div>
+          <img src="https://i.postimg.cc/RZRyddtc/PHOTO-2026-09-10-19-10-36.jpg" alt="حقيبة الشفاة">
+          <div class="mystery-choice-title">حقيبة الشفاة</div>
           <div class="mystery-choice-sub">اضغطي للفتح ✨</div>
         </button>
       </div>
@@ -739,32 +739,37 @@
     }
 
     /* قسم صندوق المفاجآت */
-    const MYSTERY_IMG = "https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg";
+    const mysteryBoxesData = [
+      {
+        name: "صندوق الاساس",
+        img: "https://i.postimg.cc/DwqYZg5v/PHOTO-2026-09-10-20-05-03.jpg",
+        title: "🎉 مبروك! مفاجأة صندوق الاساس جاهزة لكِ!",
+        desc: "حصلتِ على عينة عناية أساسية مع كود خصم خاص لطلبكِ.",
+        discount: 10
+      },
+      {
+        name: "الصندوق الرئيسي",
+        img: "https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg",
+        title: "✨ رائع! مفاجأة الصندوق الرئيسي المميزة!",
+        desc: "حصلتِ على خصم مميز على المنتجات المختارة في سلتكِ.",
+        discount: 20
+      },
+      {
+        name: "حقيبة الشفاة",
+        img: "https://i.postimg.cc/RZRyddtc/PHOTO-2026-09-10-19-10-36.jpg",
+        title: "💄 يا سلام! مفاجأة حقيبة الشفاة لكِ!",
+        desc: "استخدمي كود الخصم التالي عند إتمام الطلب.",
+        discount: 15
+      }
+    ];
+
     let mysteryOpened = false;
 
     function openMysteryBox(boxIndex, btnEl) {
       if (mysteryOpened) return;
       mysteryOpened = true;
 
-      const surprises = [
-        {
-          title: "🎉 مبروك! حصلتِ على عينة مجانية من سيروم الترطيب!",
-          desc: "تُضاف تلقائياً كهدية مع طلبكِ القادم من GLOWTHE.",
-          discount: 0
-        },
-        {
-          title: "💄 رائع! ربحتِ مرطب شفاه GLOWTHE بالحجم الكامل!",
-          desc: "استخدمي الكود التالي عند إتمام الطلب للحصول عليه بخصم خاص.",
-          discount: 15
-        },
-        {
-          title: "✨ مفاجأة ملكية! خصم 20% على كامل سلتكِ!",
-          desc: "انسخي كود الخصم بالأسفل واستخدميه في صفحة الدفع.",
-          discount: 20
-        }
-      ];
-
-      const chosen = surprises[Math.floor(Math.random() * surprises.length)];
+      const chosen = mysteryBoxesData[boxIndex] || mysteryBoxesData[0];
 
       document.querySelectorAll('.mystery-choice-btn').forEach(btn => {
         btn.disabled = true;
@@ -791,7 +796,7 @@
       const resultBox = document.getElementById('mysteryResultBox');
       resultBox.style.display = 'block';
       resultBox.innerHTML = `
-        <img src="${MYSTERY_IMG}" alt="مفاجأة GLOWTHE">
+        <img src="${chosen.img}" alt="${chosen.name}">
         <div style="font-weight: 800; font-size: 1.05rem; color: #8c3b4b; margin-bottom: 6px;">${chosen.title}</div>
         <div style="font-size: 0.9rem;">${chosen.desc}</div>
         ${codeHtml}
