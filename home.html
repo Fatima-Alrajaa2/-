@@ -105,6 +105,11 @@
       border-radius: 14px;
       display: block;
       margin: 0 auto 8px;
+      filter: blur(8px);
+      transition: filter 0.35s ease;
+    }
+    .mystery-choice-btn.revealed img {
+      filter: blur(0);
     }
     .mystery-choice-title {
       font-weight: 800;
@@ -451,15 +456,15 @@
       <p>1. اختاري السعر المناسب لكِ، ثم 2. اختاري الصندوق لنصمّم لكِ مفاجأتكِ حسب السعر!</p>
 
       <div class="mystery-price-bar" id="mysteryPriceBar">
-        <button type="button" class="mystery-price-btn selected" data-price="99" onclick="selectMysteryPrice(99, this)">99 ر.س</button>
-        <button type="button" class="mystery-price-btn" data-price="149" onclick="selectMysteryPrice(149, this)">149 ر.س</button>
-        <button type="button" class="mystery-price-btn" data-price="199" onclick="selectMysteryPrice(199, this)">199 ر.س</button>
-        <button type="button" class="mystery-price-btn" data-price="299" onclick="selectMysteryPrice(299, this)">299 ر.س</button>
+        <button type="button" class="mystery-price-btn selected" data-price="200" onclick="selectMysteryPrice(200, this)">200 ر.س</button>
+        <button type="button" class="mystery-price-btn" data-price="350" onclick="selectMysteryPrice(350, this)">350 ر.س</button>
+        <button type="button" class="mystery-price-btn" data-price="420" onclick="selectMysteryPrice(420, this)">420 ر.س</button>
+        <button type="button" class="mystery-price-btn" data-price="500" onclick="selectMysteryPrice(500, this)">500 ر.س</button>
       </div>
 
       <div class="mystery-custom-price">
-        <label for="mysteryCustomPriceInput" style="font-weight: 700; font-size: 0.9rem; color: #8c3b4b;">أو اكتبي سعراً مخصصاً (ر.س):</label>
-        <input type="number" id="mysteryCustomPriceInput" min="20" max="2000" placeholder="مثال: 175" oninput="applyCustomMysteryPrice(this.value)">
+        <label for="mysteryCustomPriceInput" style="font-weight: 700; font-size: 0.9rem; color: #8c3b4b;">أو حددي سعراً مخصصاً (الحد الأدنى 200 ر.س):</label>
+        <input type="number" id="mysteryCustomPriceInput" min="200" max="5000" placeholder="200 فأعلى" oninput="applyCustomMysteryPrice(this.value)">
       </div>
 
       <div class="mystery-grid-boxes" id="mysteryBoxesGrid">
@@ -826,22 +831,19 @@
     const mysteryBoxesData = [
       {
         name: "صندوق الاساس",
-        img: "https://i.postimg.cc/DwqYZg5v/PHOTO-2026-09-10-20-05-03.jpg",
-        baseItems: ["برايمر ناعم للأساس", "كومباكت باودر", "عينة سيروم ترطيب"]
+        img: "https://i.postimg.cc/DwqYZg5v/PHOTO-2026-09-10-20-05-03.jpg"
       },
       {
         name: "الصندوق الرئيسي",
-        img: "https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg",
-        baseItems: ["سيروم نضارة", "بلشر كريمي", "ميني منتج عناية"]
+        img: "https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg"
       },
       {
         name: "حقيبة الشفاة",
-        img: "https://i.postimg.cc/RZRyddtc/PHOTO-2026-09-10-19-10-36.jpg",
-        baseItems: ["مرطب شفاه مغذّي", "ليب قلوس لامع", "تنت شفاه وخدود"]
+        img: "https://i.postimg.cc/RZRyddtc/PHOTO-2026-09-10-19-10-36.jpg"
       }
     ];
 
-    let selectedMysteryPrice = 99;
+    let selectedMysteryPrice = 200;
     let mysteryOpened = false;
     let lastBuiltMysteryBox = null;
 
@@ -856,36 +858,32 @@
 
     function applyCustomMysteryPrice(val) {
       const num = Number(val);
-      if (num >= 20) {
+      if (num >= 200) {
         selectedMysteryPrice = num;
         document.querySelectorAll('.mystery-price-btn').forEach(btn => btn.classList.remove('selected'));
-      }
-    }
-
-    function buildTierContents(boxObj, price) {
-      if (price < 150) {
-        return `${boxObj.baseItems[0]} + ${boxObj.baseItems[1]} (مجموعة أساسية مناسبة لسعر ${price} ر.س)`;
-      } else if (price < 250) {
-        return `${boxObj.baseItems[0]} + ${boxObj.baseItems[1]} + ${boxObj.baseItems[2]} (تشكيلة متكاملة بقيمة ${price} ر.س)`;
-      } else {
-        return `${boxObj.baseItems.join(" + ")} + هدية عناية إضافية فاخرة (باقة مميزة بقيمة ${price} ر.س)`;
       }
     }
 
     function openMysteryBox(boxIndex, btnEl) {
       if (mysteryOpened) return;
 
-      const customVal = Number(document.getElementById('mysteryCustomPriceInput').value);
-      const finalPrice = customVal >= 20 ? customVal : selectedMysteryPrice;
+      const customInput = document.getElementById('mysteryCustomPriceInput');
+      const rawCustom = customInput.value.trim();
+      let finalPrice = selectedMysteryPrice;
 
-      if (!finalPrice || finalPrice < 20) {
-        alert("اختاري سعراً مناسباً أو أدخلي سعراً لا يقل عن 20 ر.س.");
-        return;
+      if (rawCustom !== '') {
+        const customNum = Number(rawCustom);
+        if (!customNum || customNum < 200) {
+          alert("أقل سعر مسموح لتحديد الصندوق هو 200 ر.س.");
+          return;
+        }
+        finalPrice = customNum;
+      } else if (!finalPrice || finalPrice < 200) {
+        finalPrice = 200;
       }
 
       mysteryOpened = true;
       const chosen = mysteryBoxesData[boxIndex] || mysteryBoxesData[0];
-      const contentsText = buildTierContents(chosen, finalPrice);
 
       lastBuiltMysteryBox = {
         name: `${chosen.name} - مفاجأة بسعر ${finalPrice} ر.س`,
@@ -900,6 +898,7 @@
       });
 
       if (btnEl) {
+        btnEl.classList.add('revealed');
         btnEl.style.borderColor = '#8c3b4b';
         btnEl.style.transform = 'scale(1.03)';
       }
@@ -909,11 +908,10 @@
       resultBox.innerHTML = `
         <img src="${chosen.img}" alt="${chosen.name}">
         <div style="font-weight: 800; font-size: 1.05rem; color: #8c3b4b; margin-bottom: 6px;">
-          🎁 صمّمنا لكِ ${chosen.name} بسعر ${finalPrice} ر.س
+          🎁 تم تجهيز ${chosen.name} بسعر ${finalPrice} ر.س
         </div>
-        <div style="font-size: 0.92rem; line-height: 1.7;">
-          <strong>محتويات المفاجأة المختارة حسب السعر:</strong><br>
-          ${contentsText}
+        <div style="font-size: 0.92rem; line-height: 1.6;">
+          صندوق مفاجآت مصمّم حسب السعر المختار (${finalPrice} ر.س).
         </div>
       `;
 
@@ -961,6 +959,7 @@
       document.getElementById('mysteryCartToast').style.display = 'none';
 
       document.querySelectorAll('.mystery-choice-btn').forEach(btn => {
+        btn.classList.remove('revealed');
         btn.disabled = false;
         btn.style.opacity = '1';
         btn.style.cursor = 'pointer';
