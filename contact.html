@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -39,7 +39,6 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 22px;
     }
     .contact-btn {
       display: block;
@@ -54,38 +53,6 @@
     }
     .contact-btn:hover {
       background-color: #ffe4ea;
-    }
-    .contact-form {
-      text-align: right;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 12px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      box-sizing: border-box;
-      font-family: inherit;
-    }
-    button {
-      background-color: #b76e79;
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-    }
-    button:hover {
-      background-color: #a05a65;
-    }
-    .success-msg {
-      color: #166534;
-      font-weight: bold;
-      margin-top: 10px;
-      display: none;
     }
   </style>
 </head>
@@ -104,8 +71,8 @@
     </div>
 
     <!-- قسم تواصل معنا -->
-    <div class="card contact-form">
-      <h2 style="text-align: center;">تواصلي معنا 💌</h2>
+    <div class="card">
+      <h2>تواصلي معنا 💌</h2>
 
       <div class="contact-links">
         <a class="contact-btn" href="https://www.instagram.com/glowthe_1/" target="_blank" rel="noopener noreferrer">
@@ -115,23 +82,8 @@
           WhatsApp: +966 50 282 1370
         </a>
       </div>
-
-      <form onsubmit="sendMessage(event)">
-        <input type="email" id="senderEmail" placeholder="البريد الإلكتروني" required>
-        <textarea id="senderMsg" rows="4" placeholder="اكتبي رسالتكِ أو استفساركِ هنا..." required></textarea>
-        <button type="submit">إرسال الرسالة</button>
-      </form>
-      <p id="contactSuccess" class="success-msg">تم إرسال رسالتكِ بنجاح! سيتم التواصل معكِ قريباً.</p>
     </div>
   </div>
-
-  <script>
-    function sendMessage(event) {
-      event.preventDefault();
-      document.getElementById("contactSuccess").style.display = "block";
-      event.target.reset();
-    }
-  </script>
 
 </body>
 </html>
