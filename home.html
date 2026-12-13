@@ -381,9 +381,9 @@
     <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
 
     <div class="mystery-box-card-wrapper">
-      <img class="mystery-hero-img" src="https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg" alt="صندوق مفاجآت GLOWTHE">
+      <img class="mystery-hero-img" src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق مفاجآت GLOWTHE">
       <h2>صندوق مفاجآت GLOWTHE</h2>
-      <p>اختاري أحد الصناديق السرية الثلاثة واكتشفي هديتكِ أو كود الخصم الخاص بكِ!</p>
+      <p>اختاري أحد الصناديق الثلاثة واكتشفي هديتكِ الخاصة!</p>
 
       <div class="mystery-grid-boxes" id="mysteryBoxesGrid">
         <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(0, this)">
@@ -744,22 +744,19 @@
         name: "صندوق الاساس",
         img: "https://i.postimg.cc/DwqYZg5v/PHOTO-2026-09-10-20-05-03.jpg",
         title: "🎉 مبروك! مفاجأة صندوق الاساس جاهزة لكِ!",
-        desc: "حصلتِ على عينة عناية أساسية مع كود خصم خاص لطلبكِ.",
-        discount: 10
+        desc: "حصلتِ على عينة عناية أساسية مجانية تُضاف مع طلبكِ القادم من GLOWTHE."
       },
       {
         name: "الصندوق الرئيسي",
         img: "https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg",
         title: "✨ رائع! مفاجأة الصندوق الرئيسي المميزة!",
-        desc: "حصلتِ على خصم مميز على المنتجات المختارة في سلتكِ.",
-        discount: 20
+        desc: "حصلتِ على هدية ميني منتج من GLOWTHE مع طلبكِ القادم."
       },
       {
         name: "حقيبة الشفاة",
         img: "https://i.postimg.cc/RZRyddtc/PHOTO-2026-09-10-19-10-36.jpg",
         title: "💄 يا سلام! مفاجأة حقيبة الشفاة لكِ!",
-        desc: "استخدمي كود الخصم التالي عند إتمام الطلب.",
-        discount: 15
+        desc: "حصلتِ على مرطب شفاه تجريبي هدية مع طلبكِ القادم من GLOWTHE."
       }
     ];
 
@@ -782,24 +779,12 @@
         btnEl.style.transform = 'scale(1.03)';
       }
 
-      let codeHtml = '';
-      if (chosen.discount > 0) {
-        const promo = generateUniquePromoCode(chosen.discount);
-        codeHtml = `
-          <div style="margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1.5px dashed #8c3b4b; padding: 6px 14px; border-radius: 12px; font-size: 0.92rem; color: #8c3b4b;">
-            <span>الكود: <strong>${promo}</strong></span>
-            <button type="button" onclick="copyWheelCode('${promo}', this)" style="border: none; background: #8c3b4b; color: #fff; padding: 3px 10px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.78rem; font-weight: 700;">نسخ</button>
-          </div>
-        `;
-      }
-
       const resultBox = document.getElementById('mysteryResultBox');
       resultBox.style.display = 'block';
       resultBox.innerHTML = `
         <img src="${chosen.img}" alt="${chosen.name}">
         <div style="font-weight: 800; font-size: 1.05rem; color: #8c3b4b; margin-bottom: 6px;">${chosen.title}</div>
         <div style="font-size: 0.9rem;">${chosen.desc}</div>
-        ${codeHtml}
       `;
 
       document.getElementById('resetMysteryBtn').style.display = 'inline-block';
