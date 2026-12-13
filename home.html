@@ -828,239 +828,99 @@
     }
 
     /* قسم صندوق المفاجآت بناءً على السعر المختار */
-    const mysteryBoxesData = [
-      {
-        name: "صندوق الاساس",
-        img: "https://i.postimg.cc/DwqYZg5v/PHOTO-2026-09-10-20-05-03.jpg"
-      },
-      {
-        name: "الصندوق الرئيسي",
-        img: "https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg"
-      },
-      {
-        name: "حقيبة الشفاة",
-        img: "https://i.postimg.cc/RZRyddtc/PHOTO-2026-09-10-19-10-36.jpg"
-      }
-    ];
+  <section class="boxes-wrapper" id="custom-boxes-section">
 
-    let selectedMysteryPrice = 200;
-    let mysteryOpened = false;
-    let lastBuiltMysteryBox = null;
+  <div class="section-header">
+    <h2>صناديق GLOWTHE</h2>
+    <p>اختاري الصندوق وحددي السعر المفضل لكِ.</p>
+  </div>
 
-    function selectMysteryPrice(price, btnEl) {
-      selectedMysteryPrice = Number(price);
-      const customInput = document.getElementById('mysteryCustomPriceInput');
-      if (customInput) customInput.value = '';
+  <div class="boxes-grid">
+    <!-- بوكس الإشراقة -->
+    <article class="box-card" data-box-name="بوكس الإشراقة">
+      <div class="box-image-wrap">
+        <img src="images/radiance-box.jpg" alt="بوكس الإشراقة" />
+      </div>
+      <div class="box-content">
+        <h3 class="box-title">بوكس الإشراقة</h3>
+        <p class="box-desc">مجموعة عناية مختارة لإضفاء نضارة وإشراقة يومية على البشرة.</p>
 
-      document.querySelectorAll('.mystery-price-btn').forEach(btn => btn.classList.remove('selected'));
-      if (btnEl) btnEl.classList.add('selected');
-    }
-
-    function applyCustomMysteryPrice(val) {
-      const num = Number(val);
-      if (num >= 200) {
-        selectedMysteryPrice = num;
-        document.querySelectorAll('.mystery-price-btn').forEach(btn => btn.classList.remove('selected'));
-      }
-    }
-
-    function openMysteryBox(boxIndex, btnEl) {
-      if (mysteryOpened) return;
-
-      const customInput = document.getElementById('mysteryCustomPriceInput');
-      const rawCustom = customInput.value.trim();
-      let finalPrice = selectedMysteryPrice;
-
-      if (rawCustom !== '') {
-        const customNum = Number(rawCustom);
-        if (!customNum || customNum < 200) {
-          alert("أقل سعر مسموح لتحديد الصندوق هو 200 ر.س.");
-          return;
-        }
-        finalPrice = customNum;
-      } else if (!finalPrice || finalPrice < 200) {
-        finalPrice = 200;
-      }
-
-      mysteryOpened = true;
-      const chosen = mysteryBoxesData[boxIndex] || mysteryBoxesData[0];
-
-      lastBuiltMysteryBox = {
-        name: `${chosen.name} - مفاجأة بسعر ${finalPrice} ر.س`,
-        price: finalPrice,
-        qty: 1
-      };
-
-      document.querySelectorAll('.mystery-choice-btn').forEach(btn => {
-        btn.disabled = true;
-        btn.style.opacity = btn === btnEl ? '1' : '0.5';
-        btn.style.cursor = 'default';
-      });
-
-      if (btnEl) {
-        btnEl.classList.add('revealed');
-        btnEl.style.borderColor = '#8c3b4b';
-        btnEl.style.transform = 'scale(1.03)';
-      }
-
-      const resultBox = document.getElementById('mysteryResultBox');
-      resultBox.style.display = 'block';
-      resultBox.innerHTML = `
-        <img src="${chosen.img}" alt="${chosen.name}">
-        <div style="font-weight: 800; font-size: 1.05rem; color: #8c3b4b; margin-bottom: 6px;">
-          🎁 تم تجهيز ${chosen.name} بسعر ${finalPrice} ر.س
+        <div class="price-box">
+          <label class="price-label" for="price-radiance">حددي السعر المفضل</label>
+          <div class="price-input-row">
+            <input
+              id="price-radiance"
+              class="price-input"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="اكتبي السعر هنا"
+            />
+            <span class="currency">ر.س</span>
+          </div>
+          <button type="button" class="add-btn" onclick="addBoxToCart(this)">أضيفي إلى السلة</button>
         </div>
-        <div style="font-size: 0.92rem; line-height: 1.6;">
-          صندوق مفاجآت مصمّم حسب السعر المختار (${finalPrice} ر.س).
+      </div>
+    </article>
+
+    <!-- بوكس التوهج -->
+    <article class="box-card" data-box-name="بوكس التوهج">
+      <div class="box-image-wrap">
+        <img src="images/glow-box.jpg" alt="بوكس التوهج" />
+      </div>
+      <div class="box-content">
+        <h3 class="box-title">بوكس التوهج</h3>
+        <p class="box-desc">تشكيلة متكاملة من منتجات الجمال والعناية لمنحكِ لمسة توهج ناعمة.</p>
+
+        <div class="price-box">
+          <label class="price-label" for="price-glow">حددي السعر المفضل</label>
+          <div class="price-input-row">
+            <input
+              id="price-glow"
+              class="price-input"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="اكتبي السعر هنا"
+            />
+            <span class="currency">ر.س</span>
+          </div>
+          <button type="button" class="add-btn" onclick="addBoxToCart(this)">أضيفي إلى السلة</button>
         </div>
-      `;
+      </div>
+    </article>
 
-      document.getElementById('mysteryActionsRow').style.display = 'flex';
-      document.getElementById('mysteryCartToast').style.display = 'none';
+    <!-- حقيبة الشفاة -->
+    <article class="box-card" data-box-name="حقيبة الشفاة">
+      <div class="box-image-wrap">
+        <img src="images/lip-bag.jpg" alt="حقيبة الشفاة" />
+      </div>
+      <div class="box-content">
+        <h3 class="box-title">حقيبة الشفاة</h3>
+        <p class="box-desc">حقيبة تضم أساسيات ترطيب وتجميل الشفاة بألوان ناعمة تناسب كل يوم.</p>
 
-      const sound = document.getElementById('confettiSound');
-      if (sound) {
-        sound.currentTime = 0;
-        sound.play().catch(function() {});
-      }
+        <div class="price-box">
+          <label class="price-label" for="price-lip">حددي السعر المفضل</label>
+          <div class="price-input-row">
+            <input
+              id="price-lip"
+              class="price-input"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="اكتبي السعر هنا"
+            />
+            <span class="currency">ر.س</span>
+          </div>
+          <button type="button" class="add-btn" onclick="addBoxToCart(this)">أضيفي إلى السلة</button>
+        </div>
+      </div>
+    </article>
+  </div>
 
-      if (typeof confetti === "function") {
-        confetti({
-          particleCount: 110,
-          spread: 75,
-          origin: { y: 0.6 }
-        });
-      }
-    }
-
-    function addMysteryBoxToCart() {
-      if (!lastBuiltMysteryBox) return;
-      const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
-      cart.push({
-        name: lastBuiltMysteryBox.name,
-        price: lastBuiltMysteryBox.price,
-        qty: 1
-      });
-      localStorage.setItem('glowtheCart', JSON.stringify(cart));
-      updateCartCount();
-
-      const toast = document.getElementById('mysteryCartToast');
-      if (toast) {
-        toast.style.display = 'block';
-      }
-    }
-
-    function resetMysteryBox() {
-      mysteryOpened = false;
-      lastBuiltMysteryBox = null;
-      document.getElementById('mysteryResultBox').style.display = 'none';
-      document.getElementById('mysteryResultBox').innerHTML = '';
-      document.getElementById('mysteryActionsRow').style.display = 'none';
-      document.getElementById('mysteryCartToast').style.display = 'none';
-
-      document.querySelectorAll('.mystery-choice-btn').forEach(btn => {
-        btn.classList.remove('revealed');
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        btn.style.cursor = 'pointer';
-        btn.style.borderColor = '#f3c6cf';
-        btn.style.transform = 'none';
-      });
-    }
-
-    function toggleFormulaSection() {
-      const groupEl = document.getElementById('sunscreenFormulaGroup');
-      groupEl.style.display = selectedProduct.mode === 'sunscreen' ? 'block' : 'none';
-    }
-
-    function selectFormula(el) {
-      document.querySelectorAll('#formulaOptions .formula-btn').forEach(btn => btn.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedFormula = el.dataset.formula;
-      updatePreview();
-    }
-
-    function renderVariantOptions(resetVariant = true) {
-      const group = optionsByMode[selectedProduct.mode];
-      document.getElementById('secondStepLabel').textContent = group.label;
-
-      if (resetVariant) {
-        selectedVariant = { ...group.items[0] };
-      }
-
-      document.getElementById('variantOptions').innerHTML = group.items.map((item) => `
-        <button type="button" class="variant-btn ${item.name === selectedVariant.name ? 'selected' : ''}"
-          data-name="${item.name}" data-color="${item.color}" onclick="selectVariant(this)">
-          <span class="variant-dot" style="background:${item.color};"></span>
-          <span>${item.name}</span>
-        </button>
-      `).join('');
-    }
-
-    function selectProduct(el) {
-      const prevMode = selectedProduct.mode;
-      document.querySelectorAll('#productOptions .option-chip').forEach(btn => btn.classList.remove('selected'));
-      el.classList.add('selected');
-
-      selectedProduct = {
-        name: el.dataset.name,
-        mode: el.dataset.mode,
-        shape: el.dataset.shape,
-        price: Number(el.dataset.price)
-      };
-
-      if (prevMode !== selectedProduct.mode) {
-        renderVariantOptions(true);
-      }
-
-      toggleFormulaSection();
-      updatePreview();
-    }
-
-    function selectVariant(el) {
-      document.querySelectorAll('#variantOptions .variant-btn').forEach(btn => btn.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedVariant = {
-        name: el.dataset.name,
-        color: el.dataset.color
-      };
-      updatePreview();
-    }
-
-    function updatePreview() {
-      const extraSelect = document.getElementById('extraSelect');
-      const sizeSelect = document.getElementById('sizeSelect');
-      const customName = document.getElementById('labelInput').value.trim();
-
-      const extraText = extraSelect.value;
-      const extraPrice = Number(extraSelect.options[extraSelect.selectedIndex].dataset.price);
-
-      const sizeText = sizeSelect.value;
-      const sizePrice = Number(sizeSelect.options[sizeSelect.selectedIndex].dataset.price);
-
-      const total = selectedProduct.price + extraPrice + sizePrice;
-      const group = optionsByMode[selectedProduct.mode];
-      const isSunscreen = selectedProduct.mode === 'sunscreen';
-
-      document.getElementById('packagingBox').className = `packaging ${selectedProduct.shape}`;
-      document.getElementById('bottleBody').style.backgroundColor = selectedVariant.color;
-      document.getElementById('previewLabel').textContent = customName || `${selectedProduct.name} مخصص`;
-      document.getElementById('previewVariant').textContent = isSunscreen
-        ? `${selectedVariant.name} • ${selectedFormula}`
-        : selectedVariant.name;
-
-      document.getElementById('summaryDetails').innerHTML = `
-        <div><strong>المنتج:</strong> ${selectedProduct.name}</div>
-        <div><strong>${group.summaryTitle}:</strong> ${selectedVariant.name}</div>
-        ${isSunscreen ? `<div><strong>نوع التركيبة:</strong> ${selectedFormula}</div>` : ''}
-        <div><strong>اللمسة الإضافية:</strong> ${extraText}</div>
-        <div><strong>الحجم:</strong> ${sizeText}</div>
-      `;
-      document.getElementById('totalPrice').textContent = total;
-
-      return { total, extraText, sizeText, customName, summaryTitle: group.summaryTitle, isSunscreen };
-    }
-
+  <div class="status-msg" id="cart-status"></div>
+</section>
+    
     /* قسم إعادة التدوير */
     const recycleProducts = [
       'عبوات فاونديشن', 'عبوات كونسيلر', 'عبوات تينت قلو ميلك', 'عبوات كومباكت باودر',
