@@ -8,7 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
   <style>
     .mystery-box-card-wrapper {
-      max-width: 680px;
+      max-width: 720px;
       margin: 20px auto;
       padding: 28px;
       background: #ffffff;
@@ -31,11 +31,57 @@
     .mystery-hero-img:hover {
       transform: scale(1.04);
     }
+    .mystery-price-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0 12px;
+    }
+    .mystery-price-btn {
+      background: #fff9fa;
+      color: #8c3b4b;
+      border: 2px solid #f3c6cf;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mystery-price-btn:hover {
+      border-color: #8c3b4b;
+      background: #ffeef2;
+    }
+    .mystery-price-btn.selected {
+      background: #8c3b4b;
+      color: #ffffff;
+      border-color: #8c3b4b;
+    }
+    .mystery-custom-price {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 10px auto 18px;
+      flex-wrap: wrap;
+    }
+    .mystery-custom-price input {
+      width: 160px;
+      padding: 9px 12px;
+      border: 1.5px solid #e6b8c2;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      text-align: center;
+      color: #4f4749;
+    }
     .mystery-grid-boxes {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 14px;
-      margin: 22px 0;
+      margin: 20px 0;
     }
     .mystery-choice-btn {
       background: #fff9fa;
@@ -86,9 +132,14 @@
       display: block;
       margin: 0 auto 12px;
     }
-    .mystery-reset-btn {
+    .mystery-actions-row {
       display: none;
-      margin: 16px auto 0;
+      margin-top: 16px;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .mystery-add-btn {
       background: #8c3b4b;
       color: #ffffff;
       border: none;
@@ -99,8 +150,22 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .mystery-reset-btn:hover {
+    .mystery-add-btn:hover {
       background: #732d3b;
+    }
+    .mystery-reset-btn {
+      background: #fff9fa;
+      color: #8c3b4b;
+      border: 1.5px solid #8c3b4b;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mystery-reset-btn:hover {
+      background: #ffeef2;
     }
   </style>
 </head>
@@ -180,7 +245,7 @@
       <article class="feature-card">
         <div class="card-icon">🎁</div>
         <h2>صندوق المفاجآت</h2>
-        <p>اختاري صندوقك واكتشفي منتجات مختارة بعناية</p>
+        <p>اختاري السعر وصندوقك واكتشفي مفاجأة مصممة لميزانيتك</p>
         <button type="button" class="card-btn" onclick="openFeaturePage('mystery-box')">اكتشفي الصندوق ←</button>
       </article>
 
@@ -383,30 +448,49 @@
     <div class="mystery-box-card-wrapper">
       <img class="mystery-hero-img" src="https://i.postimg.cc/26nxHXZ1/fb5ac648-8f29-4d06-861d-a615769eca29.jpg" alt="صندوق مفاجآت GLOWTHE">
       <h2>صندوق مفاجآت GLOWTHE</h2>
-      <p>اختاري أحد الصناديق الثلاثة واكتشفي هديتكِ الخاصة!</p>
+      <p>1. اختاري السعر المناسب لكِ، ثم 2. اختاري الصندوق لنصمّم لكِ مفاجأتكِ حسب السعر!</p>
+
+      <div class="mystery-price-bar" id="mysteryPriceBar">
+        <button type="button" class="mystery-price-btn selected" data-price="99" onclick="selectMysteryPrice(99, this)">99 ر.س</button>
+        <button type="button" class="mystery-price-btn" data-price="149" onclick="selectMysteryPrice(149, this)">149 ر.س</button>
+        <button type="button" class="mystery-price-btn" data-price="199" onclick="selectMysteryPrice(199, this)">199 ر.س</button>
+        <button type="button" class="mystery-price-btn" data-price="299" onclick="selectMysteryPrice(299, this)">299 ر.س</button>
+      </div>
+
+      <div class="mystery-custom-price">
+        <label for="mysteryCustomPriceInput" style="font-weight: 700; font-size: 0.9rem; color: #8c3b4b;">أو اكتبي سعراً مخصصاً (ر.س):</label>
+        <input type="number" id="mysteryCustomPriceInput" min="20" max="2000" placeholder="مثال: 175" oninput="applyCustomMysteryPrice(this.value)">
+      </div>
 
       <div class="mystery-grid-boxes" id="mysteryBoxesGrid">
         <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(0, this)">
           <img src="https://i.postimg.cc/DwqYZg5v/PHOTO-2026-09-10-20-05-03.jpg" alt="صندوق الاساس">
           <div class="mystery-choice-title">صندوق الاساس</div>
-          <div class="mystery-choice-sub">اضغطي للفتح ✨</div>
+          <div class="mystery-choice-sub">تصميم حسب السعر ✨</div>
         </button>
 
         <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(1, this)">
           <img src="https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg" alt="الصندوق الرئيسي">
           <div class="mystery-choice-title">الصندوق الرئيسي</div>
-          <div class="mystery-choice-sub">اضغطي للفتح ✨</div>
+          <div class="mystery-choice-sub">تصميم حسب السعر ✨</div>
         </button>
 
         <button type="button" class="mystery-choice-btn" onclick="openMysteryBox(2, this)">
           <img src="https://i.postimg.cc/RZRyddtc/PHOTO-2026-09-10-19-10-36.jpg" alt="حقيبة الشفاة">
           <div class="mystery-choice-title">حقيبة الشفاة</div>
-          <div class="mystery-choice-sub">اضغطي للفتح ✨</div>
+          <div class="mystery-choice-sub">تصميم حسب السعر ✨</div>
         </button>
       </div>
 
       <div class="mystery-result-box" id="mysteryResultBox"></div>
-      <button type="button" class="mystery-reset-btn" id="resetMysteryBtn" onclick="resetMysteryBox()">اختاري صندوقاً آخر ↻</button>
+
+      <div class="mystery-actions-row" id="mysteryActionsRow">
+        <button type="button" class="mystery-add-btn" onclick="addMysteryBoxToCart()">أضيفي الصندوق إلى السلة 🛒</button>
+        <button type="button" class="mystery-reset-btn" onclick="resetMysteryBox()">تغيير السعر أو الصندوق ↻</button>
+      </div>
+      <div id="mysteryCartToast" style="display: none; margin-top: 10px; color: #166534; font-weight: 800; font-size: 0.9rem;">
+        تمت إضافة صندوق المفاجآت إلى السلة!
+      </div>
     </div>
   </section>
 
@@ -738,35 +822,76 @@
       window.scrollTo(0, 0);
     }
 
-    /* قسم صندوق المفاجآت */
+    /* قسم صندوق المفاجآت بناءً على السعر المختار */
     const mysteryBoxesData = [
       {
         name: "صندوق الاساس",
         img: "https://i.postimg.cc/DwqYZg5v/PHOTO-2026-09-10-20-05-03.jpg",
-        title: "🎉 مبروك! مفاجأة صندوق الاساس جاهزة لكِ!",
-        desc: "حصلتِ على عينة عناية أساسية مجانية تُضاف مع طلبكِ القادم من GLOWTHE."
+        baseItems: ["برايمر ناعم للأساس", "كومباكت باودر", "عينة سيروم ترطيب"]
       },
       {
         name: "الصندوق الرئيسي",
         img: "https://i.postimg.cc/nrDN1tKt/IMG-5900.jpg",
-        title: "✨ رائع! مفاجأة الصندوق الرئيسي المميزة!",
-        desc: "حصلتِ على هدية ميني منتج من GLOWTHE مع طلبكِ القادم."
+        baseItems: ["سيروم نضارة", "بلشر كريمي", "ميني منتج عناية"]
       },
       {
         name: "حقيبة الشفاة",
         img: "https://i.postimg.cc/RZRyddtc/PHOTO-2026-09-10-19-10-36.jpg",
-        title: "💄 يا سلام! مفاجأة حقيبة الشفاة لكِ!",
-        desc: "حصلتِ على مرطب شفاه تجريبي هدية مع طلبكِ القادم من GLOWTHE."
+        baseItems: ["مرطب شفاه مغذّي", "ليب قلوس لامع", "تنت شفاه وخدود"]
       }
     ];
 
+    let selectedMysteryPrice = 99;
     let mysteryOpened = false;
+    let lastBuiltMysteryBox = null;
+
+    function selectMysteryPrice(price, btnEl) {
+      selectedMysteryPrice = Number(price);
+      const customInput = document.getElementById('mysteryCustomPriceInput');
+      if (customInput) customInput.value = '';
+
+      document.querySelectorAll('.mystery-price-btn').forEach(btn => btn.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+    }
+
+    function applyCustomMysteryPrice(val) {
+      const num = Number(val);
+      if (num >= 20) {
+        selectedMysteryPrice = num;
+        document.querySelectorAll('.mystery-price-btn').forEach(btn => btn.classList.remove('selected'));
+      }
+    }
+
+    function buildTierContents(boxObj, price) {
+      if (price < 150) {
+        return `${boxObj.baseItems[0]} + ${boxObj.baseItems[1]} (مجموعة أساسية مناسبة لسعر ${price} ر.س)`;
+      } else if (price < 250) {
+        return `${boxObj.baseItems[0]} + ${boxObj.baseItems[1]} + ${boxObj.baseItems[2]} (تشكيلة متكاملة بقيمة ${price} ر.س)`;
+      } else {
+        return `${boxObj.baseItems.join(" + ")} + هدية عناية إضافية فاخرة (باقة مميزة بقيمة ${price} ر.س)`;
+      }
+    }
 
     function openMysteryBox(boxIndex, btnEl) {
       if (mysteryOpened) return;
-      mysteryOpened = true;
 
+      const customVal = Number(document.getElementById('mysteryCustomPriceInput').value);
+      const finalPrice = customVal >= 20 ? customVal : selectedMysteryPrice;
+
+      if (!finalPrice || finalPrice < 20) {
+        alert("اختاري سعراً مناسباً أو أدخلي سعراً لا يقل عن 20 ر.س.");
+        return;
+      }
+
+      mysteryOpened = true;
       const chosen = mysteryBoxesData[boxIndex] || mysteryBoxesData[0];
+      const contentsText = buildTierContents(chosen, finalPrice);
+
+      lastBuiltMysteryBox = {
+        name: `${chosen.name} - مفاجأة بسعر ${finalPrice} ر.س`,
+        price: finalPrice,
+        qty: 1
+      };
 
       document.querySelectorAll('.mystery-choice-btn').forEach(btn => {
         btn.disabled = true;
@@ -783,11 +908,17 @@
       resultBox.style.display = 'block';
       resultBox.innerHTML = `
         <img src="${chosen.img}" alt="${chosen.name}">
-        <div style="font-weight: 800; font-size: 1.05rem; color: #8c3b4b; margin-bottom: 6px;">${chosen.title}</div>
-        <div style="font-size: 0.9rem;">${chosen.desc}</div>
+        <div style="font-weight: 800; font-size: 1.05rem; color: #8c3b4b; margin-bottom: 6px;">
+          🎁 صمّمنا لكِ ${chosen.name} بسعر ${finalPrice} ر.س
+        </div>
+        <div style="font-size: 0.92rem; line-height: 1.7;">
+          <strong>محتويات المفاجأة المختارة حسب السعر:</strong><br>
+          ${contentsText}
+        </div>
       `;
 
-      document.getElementById('resetMysteryBtn').style.display = 'inline-block';
+      document.getElementById('mysteryActionsRow').style.display = 'flex';
+      document.getElementById('mysteryCartToast').style.display = 'none';
 
       const sound = document.getElementById('confettiSound');
       if (sound) {
@@ -804,11 +935,30 @@
       }
     }
 
+    function addMysteryBoxToCart() {
+      if (!lastBuiltMysteryBox) return;
+      const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
+      cart.push({
+        name: lastBuiltMysteryBox.name,
+        price: lastBuiltMysteryBox.price,
+        qty: 1
+      });
+      localStorage.setItem('glowtheCart', JSON.stringify(cart));
+      updateCartCount();
+
+      const toast = document.getElementById('mysteryCartToast');
+      if (toast) {
+        toast.style.display = 'block';
+      }
+    }
+
     function resetMysteryBox() {
       mysteryOpened = false;
+      lastBuiltMysteryBox = null;
       document.getElementById('mysteryResultBox').style.display = 'none';
       document.getElementById('mysteryResultBox').innerHTML = '';
-      document.getElementById('resetMysteryBtn').style.display = 'none';
+      document.getElementById('mysteryActionsRow').style.display = 'none';
+      document.getElementById('mysteryCartToast').style.display = 'none';
 
       document.querySelectorAll('.mystery-choice-btn').forEach(btn => {
         btn.disabled = false;
